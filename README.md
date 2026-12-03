@@ -1,4 +1,4 @@
-# VK Julebanko — Opråber på BEK nr 114
+# DMJX Julebanko — Opråber på VK's bekendtgørelse (BEK nr 114)
 
 En mobil-først (og storskærmsklar) julebanko-opråber, hvor hvert eneste opråb er bygget af ord fra **Bekendtgørelse om uddannelsen til professionsbachelor i visuel kommunikation (BEK nr 114 af 27/01/2023)**.
 
