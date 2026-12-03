@@ -19,6 +19,7 @@ const els = {
   deviationNote: document.getElementById('deviationNote'),
   rerollBtn: document.getElementById('rerollBtn'),
   drawBtn: document.getElementById('drawBtn'),
+  drawBtnLabel: document.getElementById('drawBtnLabel'),
   historyPills: document.getElementById('historyPills'),
   digitBufferBox: document.getElementById('digitBufferBox'),
   digitSlot1: document.getElementById('digitSlot1'),
@@ -286,11 +287,14 @@ function renderBoards(gameState) {
 
   const remaining = 90 - count;
   els.drawBtn.disabled = remaining === 0;
-  els.drawBtn.textContent = remaining === 0 ? '🎄 Alle 90 trukket' : '🎄 Træk tal';
+  els.drawBtnLabel.textContent = remaining === 0 ? 'Alle 90 trukket' : 'Træk tal';
 
   for (const btn of [els.editDesktopBtn, els.editModalBtn]) {
     btn.setAttribute('aria-pressed', String(ui.editMode));
-    btn.textContent = ui.editMode ? '✓ Færdig' : '✎ Ret tal';
+    const label = btn.querySelector('.btn-label');
+    if (label) {
+      label.textContent = ui.editMode ? 'Færdig' : 'Ret tal';
+    }
   }
   els.editHintDesktop.hidden = !ui.editMode;
   els.editHintModal.hidden = !ui.editMode;

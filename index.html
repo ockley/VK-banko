@@ -3,19 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f2d22" />
+    <meta name="theme-color" content="#0b1915" />
     <title>VK Julebanko — Opråber på BEK nr 114</title>
     <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="snow-layer" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="snow-layer snow-layer--far" aria-hidden="true"></div>
+    <div class="snow-layer snow-layer--near" aria-hidden="true"></div>
+
+    <svg
+      class="winter-horizon"
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 155 Q 240 112 520 148 T 1060 132 T 1440 150 L 1440 220 L 0 220 Z"
+        fill="#0d201a"
+      />
+      <g fill="#0f251e">
+        <polygon points="75,152 92,98 109,152" />
+        <polygon points="118,148 138,82 158,148" />
+        <polygon points="164,150 179,106 194,150" />
+        <polygon points="1220,144 1239,84 1258,144" />
+        <polygon points="1264,146 1286,74 1308,146" />
+        <polygon points="1315,149 1332,96 1349,149" />
+      </g>
+      <path
+        d="M0 178 Q 360 148 720 174 T 1440 166 L 1440 220 L 0 220 Z"
+        fill="#07120e"
+      />
+    </svg>
 
     <div class="app-shell">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-icon" aria-hidden="true">🎄</span>
+          <svg
+            class="brand-mark"
+            width="28"
+            height="32"
+            viewBox="0 0 28 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <polygon points="14,1 15.2,3.6 18,4 16,5.9 16.5,8.7 14,7.3 11.5,8.7 12,5.9 10,4 12.8,3.6" fill="#d4a64a" />
+            <polygon points="14,7 21,15 7,15" fill="#2c6b4f" />
+            <polygon points="14,12 23,21 5,21" fill="#235740" />
+            <polygon points="14,17 25,27 3,27" fill="#1b4633" />
+            <rect x="12.2" y="27" width="3.6" height="4" rx="0.8" fill="#7a5837" />
+          </svg>
           <div>
             <h1>VK Julebanko</h1>
             <p class="subtitle">Opråber på BEK nr 114</p>
@@ -36,7 +75,8 @@
           </button>
 
           <button id="openBoardBtn" type="button" class="board-btn">
-            Tavle <span id="boardCount" class="board-count">0/90</span>
+            <span>Tavle</span>
+            <span id="boardCount" class="board-count">0/90</span>
           </button>
         </div>
       </header>
@@ -44,6 +84,57 @@
       <main class="workspace">
         <section class="caller-column" aria-label="Aktuelt opråb og tastatur">
           <article class="callout-card" aria-live="polite" aria-atomic="true">
+            <!-- Sne på toppen af kortet -->
+            <svg
+              class="card-snowcap"
+              viewBox="0 0 420 26"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M-4 14 C 18 2, 42 18, 72 13 C 102 8, 128 21, 160 14 C 194 7, 224 19, 258 13 C 292 7, 326 20, 360 13 C 386 8, 406 17, 424 12 L 424 0 L -4 0 Z"
+                fill="#cfdce2"
+                opacity="0.7"
+              />
+              <path
+                d="M-4 12 C 18 0, 44 15, 74 10 C 106 5, 130 18, 162 11 C 196 4, 226 16, 260 10 C 294 4, 328 17, 362 10 C 388 5, 408 14, 424 9 L 424 -2 L -4 -2 Z"
+                fill="#f8fbfc"
+              />
+            </svg>
+
+            <!-- Minimalistisk nordisk grantræ på snedriven -->
+            <svg
+              class="card-spruce"
+              viewBox="0 0 58 72"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse cx="29" cy="67" rx="18" ry="3.5" fill="#d9e4e8" />
+              <rect x="26" y="57" width="6" height="9" rx="1" fill="#705136" />
+              <polygon points="29,12 43,29 15,29" fill="#296349" />
+              <polygon points="29,22 47,42 11,42" fill="#21533d" />
+              <polygon points="29,34 51,58 7,58" fill="#194230" />
+              <path d="M29 12 L36 21 C32 19, 26 19, 22 21 Z" fill="#f7fafb" />
+              <path d="M18 35 C22 33, 25 36, 29 34 C33 36, 36 33, 40 35 L35 29 L23 29 Z" fill="#f7fafb" opacity="0.88" />
+              <polygon
+                points="29,2 30.8,6.1 35.2,6.6 31.9,9.6 32.8,14 29,11.8 25.2,14 26.1,9.6 22.8,6.6 27.2,6.1"
+                fill="#c79a42"
+              />
+            </svg>
+
+            <!-- Præget nordisk julestjerne som diskret vandmærke i papiret -->
+            <svg
+              class="card-watermark"
+              viewBox="0 0 120 120"
+              fill="none"
+              aria-hidden="true"
+            >
+              <g stroke="#1b4633" stroke-width="2.2">
+                <polygon points="60,8 71,44 108,33 76,60 108,87 71,76 60,112 49,76 12,87 44,60 12,33 49,44" />
+                <circle cx="60" cy="60" r="14" />
+              </g>
+            </svg>
+
             <div class="card-meta">
               <div class="badges">
                 <span id="kindBadge" class="badge badge-kind">BEK nr 114</span>
@@ -54,7 +145,9 @@
 
             <div id="calloutBody" class="callout-body is-empty">
               <div class="number-hero">
-                <span id="heroNumber" class="hero-number">--</span>
+                <div class="bingo-token">
+                  <span id="heroNumber" class="hero-number">--</span>
+                </div>
                 <span id="heroSpoken" class="hero-spoken">Klar til banko</span>
               </div>
 
@@ -67,10 +160,28 @@
 
             <div class="card-actions">
               <button id="rerollBtn" type="button" class="action-btn action-secondary" disabled>
-                🎲 Nyt forslag
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M16.5 10a6.5 6.5 0 1 1-1.76-4.45M16.5 3.5v3h-3"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="btn-label">Nyt forslag</span>
               </button>
               <button id="drawBtn" type="button" class="action-btn action-primary">
-                🎄 Træk tal
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4M15.7 4.3L4.3 15.7"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="10" cy="10" r="2.2" fill="currentColor" />
+                </svg>
+                <span id="drawBtnLabel" class="btn-label">Træk tal</span>
               </button>
             </div>
           </article>
@@ -104,7 +215,20 @@
               <button type="button" class="key-btn" data-digit="8">8</button>
               <button type="button" class="key-btn" data-digit="9">9</button>
               <button type="button" class="key-btn key-fn" id="backspaceBtn" aria-label="Slet ciffer">
-                ⌫
+                <svg class="btn-icon" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                  <path
+                    d="M8.5 5.5L3 11l5.5 5.5H19a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 19 5.5H8.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M11.5 9l4 4m0-4l-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                </svg>
               </button>
               <button type="button" class="key-btn" data-digit="0">0</button>
               <button type="button" class="key-btn key-ok" id="confirmBtn">OK</button>
@@ -114,6 +238,18 @@
 
         <aside class="board-column" aria-label="Bankotavle 1 til 90">
           <div class="board-panel">
+            <svg
+              class="panel-snowcap"
+              viewBox="0 0 420 18"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M-2 10 C 38 1, 76 14, 118 8 C 160 2, 198 13, 240 8 C 282 3, 330 14, 376 8 C 396 5, 410 10, 422 7 L 422 -2 L -2 -2 Z"
+                fill="#edf4f6"
+                opacity="0.92"
+              />
+            </svg>
             <div class="board-header">
               <div>
                 <h2>Bankotavle</h2>
@@ -127,7 +263,24 @@
                   aria-pressed="false"
                   title="Ret trukne tal manuelt uden at råbe op"
                 >
-                  ✎ Ret tal
+                  <svg class="btn-icon icon-edit" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M13.8 3.6a1.8 1.8 0 0 1 2.6 2.6L6.9 15.7l-3.4.8.8-3.4 9.5-9.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <svg class="btn-icon icon-done" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 10.5l3.7 3.7L15.5 6.8"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class="btn-label">Ret tal</span>
                 </button>
                 <button id="resetDesktopBtn" type="button" class="reset-btn">Nyt spil</button>
               </div>
@@ -156,10 +309,36 @@
               aria-pressed="false"
               title="Ret trukne tal manuelt uden at råbe op"
             >
-              ✎ Ret tal
+              <svg class="btn-icon icon-edit" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M13.8 3.6a1.8 1.8 0 0 1 2.6 2.6L6.9 15.7l-3.4.8.8-3.4 9.5-9.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg class="btn-icon icon-done" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 10.5l3.7 3.7L15.5 6.8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="btn-label">Ret tal</span>
             </button>
             <button id="resetModalBtn" type="button" class="reset-btn">Nyt spil</button>
-            <button id="closeBoardBtn" type="button" class="close-btn" aria-label="Luk tavle">✕</button>
+            <button id="closeBoardBtn" type="button" class="close-btn" aria-label="Luk tavle">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M5.5 5.5l9 9m0-9l-9 9"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
           </div>
         </div>
         <p id="editHintModal" class="edit-hint" hidden>

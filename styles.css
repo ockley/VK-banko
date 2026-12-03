@@ -1,23 +1,24 @@
 :root {
-  --bg-deep: #081c14;
-  --bg-spruce: #103224;
-  --bg-card: #fcf8ee;
-  --bg-card-tint: #f3ecda;
-  --ink-dark: #18211b;
-  --ink-muted: #526158;
-  --ink-light: #f6f2e9;
-  --crimson: #b9242e;
-  --crimson-dark: #8e1820;
-  --gold: #d4a64a;
-  --gold-soft: rgba(212, 166, 74, 0.22);
-  --green-bek: #1b6b43;
-  --border-paper: #ded2bb;
+  --bg-sky-top: #152b24;
+  --bg-sky-mid: #0c1b16;
+  --bg-sky-deep: #060f0c;
+  --bg-card: #f8f2e4;
+  --bg-card-tint: #efe6d1;
+  --ink-dark: #19241e;
+  --ink-muted: #5a6860;
+  --ink-light: #f3efe5;
+  --crimson: #a8252d;
+  --crimson-dark: #7e1920;
+  --gold: #c79a42;
+  --gold-soft: rgba(199, 154, 66, 0.22);
+  --green-bek: #1d5940;
+  --border-paper: #d9ccb4;
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
-  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.34);
+  --shadow-card: 0 22px 48px rgba(0, 0, 0, 0.42);
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 *,
@@ -31,10 +32,11 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background: radial-gradient(circle at 18% 0%, #174633 0%, var(--bg-spruce) 42%, var(--bg-deep) 100%);
+  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 48%, var(--bg-sky-deep) 100%);
   color: var(--ink-light);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
 }
 
 button {
@@ -43,37 +45,90 @@ button {
   touch-action: manipulation;
 }
 
-/* Diskret julet sne-stemning */
+.btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Subtil taktil papirstruktur i baggrunden */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Dæmpet to-lags snefald */
 .snow-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.22;
-  background-image:
-    radial-gradient(2px 2px at 14% 22%, #fff 60%, transparent 100%),
-    radial-gradient(2.5px 2.5px at 78% 12%, #fff 60%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 42% 64%, #fff 60%, transparent 100%),
-    radial-gradient(2px 2px at 88% 72%, #fff 60%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 26% 86%, #fff 60%, transparent 100%),
-    radial-gradient(2px 2px at 62% 38%, #fff 60%, transparent 100%);
-  background-size: 280px 280px;
-  animation: snowDrift 28s linear infinite;
 }
 
-@keyframes snowDrift {
+.snow-layer--far {
+  opacity: 0.14;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, #eaf1f4 60%, transparent 100%),
+    radial-gradient(2px 2px at 78% 12%, #eaf1f4 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 64%, #eaf1f4 60%, transparent 100%),
+    radial-gradient(2px 2px at 88% 72%, #eaf1f4 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 26% 86%, #eaf1f4 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 62% 38%, #eaf1f4 60%, transparent 100%);
+  background-size: 320px 320px;
+  animation: snowDriftFar 38s linear infinite;
+}
+
+.snow-layer--near {
+  opacity: 0.18;
+  background-image:
+    radial-gradient(3px 3px at 22% 18%, rgba(244, 249, 251, 0.9) 35%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 66% 48%, rgba(244, 249, 251, 0.85) 35%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 84% 26%, rgba(244, 249, 251, 0.75) 35%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 36% 78%, rgba(244, 249, 251, 0.85) 35%, transparent 100%);
+  background-size: 420px 420px;
+  animation: snowDriftNear 26s linear infinite;
+}
+
+@keyframes snowDriftFar {
   from {
     background-position: 0 0;
   }
   to {
-    background-position: 0 280px;
+    background-position: 24px 320px;
+  }
+}
+
+@keyframes snowDriftNear {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -32px 420px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snow-layer {
+  .snow-layer--far,
+  .snow-layer--near {
     animation: none;
   }
+}
+
+/* Nordisk granskovs-horisont nederst i baggrunden */
+.winter-horizon {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
 }
 
 .app-shell {
@@ -94,19 +149,19 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 2px 2px;
+  padding: 6px 2px 6px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
-.brand-icon {
-  font-size: 1.55rem;
-  line-height: 1;
+.brand-mark {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
 .brand h1 {
@@ -120,7 +175,7 @@ button {
 .subtitle {
   margin: 0;
   font-size: 0.72rem;
-  color: rgba(246, 242, 233, 0.72);
+  color: rgba(243, 239, 229, 0.68);
 }
 
 .topbar-actions {
@@ -137,8 +192,8 @@ button {
   min-height: 36px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 166, 74, 0.45);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(199, 154, 66, 0.42);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink-light);
   font-size: 0.78rem;
   font-weight: 700;
@@ -146,21 +201,21 @@ button {
 }
 
 .mode-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #6ee7b7;
-  box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.22);
+  background: #68d391;
+  box-shadow: 0 0 0 2px rgba(104, 211, 145, 0.2);
 }
 
 .mode-switch[aria-checked="true"] {
-  background: rgba(185, 36, 46, 0.88);
+  background: rgba(168, 37, 45, 0.9);
   border-color: var(--gold);
 }
 
 .mode-switch[aria-checked="true"] .mode-dot {
   background: var(--gold);
-  box-shadow: 0 0 0 2px rgba(212, 166, 74, 0.35);
+  box-shadow: 0 0 0 2px rgba(199, 154, 66, 0.35);
 }
 
 .board-btn {
@@ -170,8 +225,8 @@ button {
   min-height: 36px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink-light);
   font-size: 0.78rem;
   font-weight: 700;
@@ -181,7 +236,7 @@ button {
   padding: 1px 6px;
   border-radius: 999px;
   background: var(--gold-soft);
-  color: #fde6a8;
+  color: #f3dfa6;
   font-variant-numeric: tabular-nums;
 }
 
@@ -200,47 +255,68 @@ button {
   gap: 10px;
 }
 
-/* Callout Card */
+/* Callout Card med sne på toppen, grantræ og indvendig plakatramme */
 .callout-card {
   position: relative;
+  margin-top: 8px;
   background: var(--bg-card);
   color: var(--ink-dark);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-paper);
-  box-shadow: var(--shadow-card);
-  padding: 14px 16px;
+  box-shadow:
+    inset 0 0 0 6px var(--bg-card),
+    inset 0 0 0 7px rgba(199, 154, 66, 0.32),
+    var(--shadow-card);
+  padding: 24px 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   flex: 1;
   justify-content: space-between;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.callout-card::before {
-  content: "";
+.card-snowcap {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--crimson),
-    var(--crimson) 12px,
-    var(--gold) 12px,
-    var(--gold) 18px,
-    var(--green-bek) 18px,
-    var(--green-bek) 30px
-  );
+  top: -7px;
+  left: -3px;
+  width: calc(100% + 6px);
+  height: 24px;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(15, 32, 25, 0.16));
+}
+
+.card-spruce {
+  position: absolute;
+  top: -34px;
+  right: 16px;
+  width: 44px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+
+.card-watermark {
+  position: absolute;
+  right: 14px;
+  bottom: 66px;
+  width: 96px;
+  height: 96px;
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .card-meta {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 2px;
+  padding-right: 40px;
   flex-wrap: wrap;
 }
 
@@ -278,7 +354,7 @@ button {
 }
 
 .bek-stamp {
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
   color: var(--ink-muted);
   text-transform: uppercase;
@@ -286,9 +362,11 @@ button {
 }
 
 .callout-body {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: auto 0;
   padding: 4px 0;
 }
@@ -310,26 +388,47 @@ button {
 
 .number-hero {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
+/* Dansk bankobrik-medaljon */
+.bingo-token {
+  width: clamp(66px, 18vw, 86px);
+  height: clamp(66px, 18vw, 86px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #c7323b 0%, var(--crimson) 62%, var(--crimson-dark) 100%);
+  border: 2.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 3px rgba(248, 242, 228, 0.26),
+    0 6px 14px rgba(126, 25, 32, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.callout-body.is-empty .bingo-token {
+  background: #d8d0bf;
+  border-color: #b7ad98;
+  box-shadow: inset 0 0 0 3px rgba(248, 242, 228, 0.45);
+}
+
 .hero-number {
-  font-size: clamp(2.8rem, 11vw, 4.4rem);
+  font-size: clamp(1.9rem, 7vw, 2.7rem);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--crimson);
+  color: #fcf7eb;
   font-variant-numeric: tabular-nums;
 }
 
 .callout-body.is-empty .hero-number {
-  color: #a89f8d;
+  color: #7c7464;
 }
 
 .hero-spoken {
-  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-size: clamp(1.05rem, 3.8vw, 1.4rem);
   font-weight: 700;
   color: var(--green-bek);
   text-transform: capitalize;
@@ -338,7 +437,7 @@ button {
 .callout-text {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.55rem, 6.4vw, 2.5rem);
+  font-size: clamp(1.55rem, 6.4vw, 2.45rem);
   line-height: 1.22;
   color: var(--ink-dark);
   font-weight: 700;
@@ -347,7 +446,7 @@ button {
 .callout-body.is-empty .callout-text {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--ink-muted);
 }
 
@@ -355,7 +454,7 @@ button {
   margin: 2px 0 0;
   padding: 9px 11px;
   border-radius: var(--radius-sm);
-  background: #fff4d6;
+  background: #f5e6c3;
   border-left: 4px solid var(--crimson);
   color: #4f2c09;
   font-size: 0.82rem;
@@ -363,12 +462,18 @@ button {
 }
 
 .card-actions {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
 .action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   min-height: 44px;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
@@ -404,8 +509,8 @@ button {
   gap: 8px;
   padding: 6px 10px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 25, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -417,7 +522,7 @@ button {
 .history-label {
   font-size: 0.74rem;
   font-weight: 700;
-  color: rgba(246, 242, 233, 0.7);
+  color: rgba(243, 239, 229, 0.68);
   flex-shrink: 0;
 }
 
@@ -429,7 +534,7 @@ button {
 
 .history-empty {
   font-size: 0.76rem;
-  color: rgba(246, 242, 233, 0.55);
+  color: rgba(243, 239, 229, 0.5);
 }
 
 .history-pill {
@@ -437,8 +542,8 @@ button {
   min-width: 38px;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 166, 74, 0.35);
-  background: rgba(16, 50, 36, 0.9);
+  border: 1px solid rgba(199, 154, 66, 0.32);
+  background: rgba(21, 43, 36, 0.92);
   color: var(--ink-light);
   font-size: 0.82rem;
   font-weight: 800;
@@ -454,8 +559,8 @@ button {
 
 /* Bottom Keypad */
 .keypad-dock {
-  background: rgba(8, 25, 18, 0.86);
-  border: 1px solid rgba(212, 166, 74, 0.28);
+  background: rgba(9, 21, 17, 0.88);
+  border: 1px solid rgba(199, 154, 66, 0.24);
   border-radius: var(--radius-lg);
   padding: 10px;
   display: flex;
@@ -492,8 +597,8 @@ button {
   width: 34px;
   height: 38px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(212, 166, 74, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(199, 154, 66, 0.48);
   display: grid;
   place-items: center;
   font-size: 1.25rem;
@@ -504,13 +609,13 @@ button {
 
 .digit-slot.is-empty {
   color: rgba(255, 255, 255, 0.35);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .input-hint {
   margin: 0;
   font-size: 0.74rem;
-  color: rgba(246, 242, 233, 0.72);
+  color: rgba(243, 239, 229, 0.7);
   text-align: right;
 }
 
@@ -526,10 +631,13 @@ button {
 }
 
 .key-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 48px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
   font-size: 1.25rem;
   font-weight: 800;
@@ -539,17 +647,21 @@ button {
 
 .key-btn:active {
   transform: scale(0.96);
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .key-fn {
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 1.15rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.key-fn .btn-icon {
+  width: 21px;
+  height: 21px;
 }
 
 .key-ok {
   background: var(--crimson);
-  border-color: rgba(212, 166, 74, 0.55);
+  border-color: rgba(199, 154, 66, 0.52);
   font-size: 1rem;
   letter-spacing: 0.04em;
 }
@@ -558,19 +670,31 @@ button {
   background: var(--crimson-dark);
 }
 
-/* Board (hidden inline on mobile, shown in dialog; always visible on desktop) */
+/* Board (desktop side panel + mobile modal) */
 .board-column {
   display: none;
 }
 
 .board-panel {
-  background: rgba(8, 25, 18, 0.78);
-  border: 1px solid rgba(212, 166, 74, 0.28);
+  position: relative;
+  margin-top: 8px;
+  background: rgba(9, 21, 17, 0.84);
+  border: 1px solid rgba(199, 154, 66, 0.26);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 20px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.panel-snowcap {
+  position: absolute;
+  top: -6px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
 }
 
 .board-header {
@@ -588,7 +712,7 @@ button {
 .board-sub {
   margin: 2px 0 0;
   font-size: 0.76rem;
-  color: rgba(246, 242, 233, 0.7);
+  color: rgba(243, 239, 229, 0.68);
 }
 
 .board-header-actions,
@@ -602,21 +726,46 @@ button {
 .edit-btn,
 .reset-btn,
 .close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   min-height: 36px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
+.close-btn {
+  padding: 6px 9px;
+}
+
+.edit-btn .btn-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.edit-btn .icon-done {
+  display: none;
+}
+
 .edit-btn[aria-pressed="true"] {
-  background: rgba(212, 166, 74, 0.92);
-  border-color: #fde6a8;
+  background: rgba(199, 154, 66, 0.94);
+  border-color: #f3dfa6;
   color: #18211b;
+}
+
+.edit-btn[aria-pressed="true"] .icon-edit {
+  display: none;
+}
+
+.edit-btn[aria-pressed="true"] .icon-done {
+  display: inline-block;
 }
 
 .reset-btn.is-confirming {
@@ -629,21 +778,11 @@ button {
   margin: 0;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(212, 166, 74, 0.16);
-  border: 1px solid rgba(212, 166, 74, 0.55);
-  color: #fde6a8;
+  background: rgba(199, 154, 66, 0.15);
+  border: 1px solid rgba(199, 154, 66, 0.5);
+  color: #f3dfa6;
   font-size: 0.78rem;
   line-height: 1.35;
-}
-
-.board-grid.is-editing .board-cell {
-  border-style: dashed;
-  border-color: rgba(212, 166, 74, 0.45);
-}
-
-.board-grid.is-editing .board-cell.is-drawn {
-  border-style: solid;
-  border-color: var(--gold);
 }
 
 .board-grid {
@@ -656,8 +795,8 @@ button {
   min-height: 38px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(246, 242, 233, 0.55);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(243, 239, 229, 0.52);
   font-size: 0.84rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -666,7 +805,7 @@ button {
 
 .board-cell.is-drawn {
   background: var(--green-bek);
-  border-color: rgba(212, 166, 74, 0.55);
+  border-color: rgba(199, 154, 66, 0.5);
   color: #fff;
 }
 
@@ -674,7 +813,17 @@ button {
   background: var(--crimson);
   border-color: var(--gold);
   color: #fff;
-  box-shadow: 0 0 0 2px rgba(212, 166, 74, 0.45);
+  box-shadow: 0 0 0 2px rgba(199, 154, 66, 0.45);
+}
+
+.board-grid.is-editing .board-cell {
+  border-style: dashed;
+  border-color: rgba(199, 154, 66, 0.45);
+}
+
+.board-grid.is-editing .board-cell.is-drawn {
+  border-style: solid;
+  border-color: var(--gold);
 }
 
 /* Modal dialog for mobile board */
@@ -683,9 +832,9 @@ button {
   max-height: 88dvh;
   margin: auto;
   padding: 0;
-  border: 1px solid rgba(212, 166, 74, 0.45);
+  border: 1px solid rgba(199, 154, 66, 0.42);
   border-radius: var(--radius-lg);
-  background: #0d261c;
+  background: #0c1b16;
   color: var(--ink-light);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
@@ -725,8 +874,15 @@ button {
   }
 
   .callout-card {
-    min-height: 310px;
-    padding: 22px 24px;
+    min-height: 320px;
+    padding: 28px 24px 22px;
+  }
+
+  .card-spruce {
+    width: 52px;
+    height: 64px;
+    top: -40px;
+    right: 22px;
   }
 
   .board-column {
