@@ -27,11 +27,33 @@ export function loadPersistedState() {
       usedTexts.push(currentCallout.text);
     }
 
+    const calloutsByNumber = {};
+    if (parsed.calloutsByNumber && typeof parsed.calloutsByNumber === 'object') {
+      for (const [k, v] of Object.entries(parsed.calloutsByNumber)) {
+        const num = Number(k);
+        if (
+          Number.isInteger(num) &&
+          num >= 1 &&
+          num <= 90 &&
+          v &&
+          Number.isInteger(v.number) &&
+          typeof v.text === 'string'
+        ) {
+          calloutsByNumber[num] = v;
+        }
+      }
+    }
+
+    if (currentCallout && !calloutsByNumber[currentCallout.number]) {
+      calloutsByNumber[currentCallout.number] = currentCallout;
+    }
+
     return {
       strict: typeof parsed.strict === 'boolean' ? parsed.strict : true,
       history,
       usedTexts,
-      currentCallout
+      currentCallout,
+      calloutsByNumber
     };
   } catch {
     return null;

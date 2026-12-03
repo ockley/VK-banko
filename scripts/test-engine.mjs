@@ -128,21 +128,32 @@ const store = createGameStore({
 });
 
 const c40 = store.callNumber(40);
-assert.equal(store.getState().drawnSet.has(40), true);
+assert.equal(store.isDrawn(40), true);
+assert.equal(store.isDrawn(8), false);
 assert.deepEqual(store.getState().history, [40]);
 assert.equal(store.getState().usedTexts.has(c40.text), true);
 assert.equal(savedSnapshot.history[0], 40);
+assert.equal(savedSnapshot.calloutsByNumber[40].text, c40.text);
+
+// Skift til et andet tal, og hent derefter 40 frem igen -> skal vise samme opråb uden at forbruge nyt udtryk
+store.callNumber(70);
+const usedCountBeforeRecall = store.getState().usedTexts.size;
+const recalled40 = store.recallNumber(40);
+assert.equal(recalled40.text, c40.text);
+assert.equal(store.getState().currentCallout.number, 40);
+assert.equal(store.getState().usedTexts.size, usedCountBeforeRecall);
 
 // Manuel tilføjelse af 8 uden at råbe op eller bruge tekst
 const usedCountBeforeManual = store.getState().usedTexts.size;
 store.toggleManualNumber(8);
-assert.equal(store.getState().drawnSet.has(8), true);
+assert.equal(store.isDrawn(8), true);
 assert.equal(store.getState().currentCallout.number, 40);
 assert.equal(store.getState().usedTexts.size, usedCountBeforeManual);
 
-// Manuel fjernelse af det aktive tal 40 rydder currentCallout
+// Manuel fjernelse af det aktive tal 40 rydder currentCallout og gemt opråb
 store.toggleManualNumber(40);
-assert.equal(store.getState().drawnSet.has(40), false);
+assert.equal(store.isDrawn(40), false);
+assert.equal(store.getState().calloutsByNumber.has(40), false);
 assert.equal(store.getState().currentCallout, null);
 
 // Nyt spil nulstiller hele tilstanden
@@ -150,6 +161,7 @@ store.resetGame();
 assert.equal(store.getState().drawnSet.size, 0);
 assert.equal(store.getState().history.length, 0);
 assert.equal(store.getState().usedTexts.size, 0);
+assert.equal(store.getState().calloutsByNumber.size, 0);
 assert.equal(store.getState().currentCallout, null);
 console.log('Unit-tests for game-store: bestået');
 

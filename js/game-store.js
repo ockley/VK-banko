@@ -7,12 +7,20 @@ import { generateCallout } from './callout-engine.js';
 export function createGameStore({ storage = null, onChange = null } = {}) {
   const initial = storage?.load?.();
 
+  const initialCallouts = new Map();
+  if (initial?.calloutsByNumber) {
+    for (const [k, v] of Object.entries(initial.calloutsByNumber)) {
+      initialCallouts.set(Number(k), v);
+    }
+  }
+
   const state = {
     strict: initial?.strict ?? true,
     currentCallout: initial?.currentCallout ?? null,
     history: [...(initial?.history ?? [])],
     drawnSet: new Set(initial?.history ?? []),
-    usedTexts: new Set(initial?.usedTexts ?? [])
+    usedTexts: new Set(initial?.usedTexts ?? []),
+    calloutsByNumber: initialCallouts
   };
 
   function persist() {
@@ -20,12 +28,17 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
       strict: state.strict,
       history: state.history,
       currentCallout: state.currentCallout,
-      usedTexts: [...state.usedTexts]
+      usedTexts: [...state.usedTexts],
+      calloutsByNumber: Object.fromEntries(state.calloutsByNumber)
     });
   }
 
   function notify(meta = {}) {
     onChange?.(state, meta);
+  }
+
+  function isDrawn(num) {
+    return state.drawnSet.has(num);
   }
 
   function callNumber(num, { addToHistory = true } = {}) {
@@ -36,6 +49,7 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
 
     state.usedTexts.add(callout.text);
     state.currentCallout = callout;
+    state.calloutsByNumber.set(num, callout);
 
     if (addToHistory) {
       state.drawnSet.add(num);
@@ -45,6 +59,21 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
     persist();
     notify({ animateCard: true });
     return callout;
+  }
+
+  /**
+   * Viser et tals allerede gemte opråb uden at danne et nyt eller bruge af udtrykkene.
+   * Hvis tallet blev sat manuelt uden opråb, dannes der ét første gang.
+   */
+  function recallNumber(num) {
+    const saved = state.calloutsByNumber.get(num);
+    if (!saved) {
+      return callNumber(num, { addToHistory: false });
+    }
+    state.currentCallout = saved;
+    persist();
+    notify({ animateCard: true });
+    return saved;
   }
 
   function getRemainingNumbers() {
@@ -83,6 +112,7 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
     if (state.drawnSet.has(num)) {
       state.drawnSet.delete(num);
       state.history = state.history.filter((x) => x !== num);
+      state.calloutsByNumber.delete(num);
       if (state.currentCallout?.number === num) {
         state.currentCallout = null;
       }
@@ -100,6 +130,7 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
     state.drawnSet.clear();
     state.currentCallout = null;
     state.usedTexts.clear();
+    state.calloutsByNumber.clear();
 
     persist();
     notify({ animateCard: false });
@@ -115,9 +146,11 @@ export function createGameStore({ storage = null, onChange = null } = {}) {
 
   return {
     getState: () => state,
+    isDrawn,
     getRemainingNumbers,
     hasProgress,
     callNumber,
+    recallNumber,
     drawRandom,
     reroll,
     toggleStrictMode,

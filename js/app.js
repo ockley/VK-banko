@@ -78,15 +78,22 @@ function resetInputHint() {
 
 function submitBufferedNumber() {
   const val = Number(ui.buffer);
-  if (val >= 1 && val <= 90) {
-    resetInputHint();
-    ui.buffer = '';
-    renderBuffer();
-    clearResetConfirmation();
-    store.callNumber(val, { addToHistory: true });
-  } else {
+  if (val < 1 || val > 90) {
     showInputError(`Ugyldigt tal (${ui.buffer}) — tast mellem 01 og 90`);
+    return;
   }
+
+  if (store.isDrawn(val)) {
+    navigator.vibrate?.([40, 40, 40]);
+    showInputError(`${formatNumber(val)} er allerede trukket!`);
+    return;
+  }
+
+  resetInputHint();
+  ui.buffer = '';
+  renderBuffer();
+  clearResetConfirmation();
+  store.callNumber(val, { addToHistory: true });
 }
 
 function handleDigitInput(digit) {
@@ -222,7 +229,7 @@ function renderHistory(gameState) {
     btn.title = `Vis opråb for ${formatNumber(num)}`;
     btn.addEventListener('click', () => {
       clearResetConfirmation();
-      store.callNumber(num, { addToHistory: false });
+      store.recallNumber(num);
     });
     els.historyPills.appendChild(btn);
   }
@@ -252,7 +259,11 @@ function renderBoardGrid(container, gameState) {
           store.toggleManualNumber(i);
           return;
         }
-        store.callNumber(i, { addToHistory: true });
+        if (store.isDrawn(i)) {
+          store.recallNumber(i);
+        } else {
+          store.callNumber(i, { addToHistory: true });
+        }
         if (els.boardDialog.open) els.boardDialog.close();
       });
       container.appendChild(btn);
