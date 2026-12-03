@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f2d22" />
+    <title>VK Julebanko — Opråber på BEK nr 114</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="snow-layer" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🎄</span>
+          <div>
+            <h1>VK Julebanko</h1>
+            <p class="subtitle">Opråber på BEK nr 114</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            id="modeToggle"
+            type="button"
+            class="mode-switch"
+            role="switch"
+            aria-checked="false"
+            title="Skift mellem Striks BEK nr 114 og § 5-fravigelse"
+          >
+            <span class="mode-dot" aria-hidden="true"></span>
+            <span id="modeLabel" class="mode-label">Striks BEK</span>
+          </button>
+
+          <button id="openBoardBtn" type="button" class="board-btn">
+            Tavle <span id="boardCount" class="board-count">0/90</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="caller-column" aria-label="Aktuelt opråb og tastatur">
+          <article class="callout-card" aria-live="polite" aria-atomic="true">
+            <div class="card-meta">
+              <div class="badges">
+                <span id="kindBadge" class="badge badge-kind">BEK nr 114</span>
+                <span id="trackBadge" class="badge badge-track">Visuel Kommunikation</span>
+              </div>
+              <span id="bekRef" class="bek-stamp">BEK 114 · 27/01/2023</span>
+            </div>
+
+            <div id="calloutBody" class="callout-body is-empty">
+              <div class="number-hero">
+                <span id="heroNumber" class="hero-number">--</span>
+                <span id="heroSpoken" class="hero-spoken">Klar til banko</span>
+              </div>
+
+              <p id="calloutText" class="callout-text">
+                Tast et tal i bunden (fx <strong>08</strong> eller <strong>46</strong>) eller træk fra tromlen.
+              </p>
+
+              <aside id="deviationNote" class="deviation-note" hidden></aside>
+            </div>
+
+            <div class="card-actions">
+              <button id="rerollBtn" type="button" class="action-btn action-secondary" disabled>
+                🎲 Nyt forslag
+              </button>
+              <button id="drawBtn" type="button" class="action-btn action-primary">
+                🎄 Træk tal
+              </button>
+            </div>
+          </article>
+
+          <section class="history-strip" aria-label="Seneste opråbte tal">
+            <span class="history-label">Seneste:</span>
+            <div id="historyPills" class="history-pills">
+              <span class="history-empty">Ingen tal råbt op endnu</span>
+            </div>
+          </section>
+
+          <section class="keypad-dock" aria-label="Taltastatur">
+            <div class="input-display-row">
+              <div id="digitBufferBox" class="digit-buffer" aria-live="polite">
+                <span id="digitSlot1" class="digit-slot is-empty">_</span>
+                <span id="digitSlot2" class="digit-slot is-empty">_</span>
+              </div>
+              <p id="inputHint" class="input-hint">
+                Tast 2 cifre (01–90) eller 1 ciffer + OK
+              </p>
+            </div>
+
+            <div class="keypad-grid" role="group" aria-label="Tal fra 0 til 9">
+              <button type="button" class="key-btn" data-digit="1">1</button>
+              <button type="button" class="key-btn" data-digit="2">2</button>
+              <button type="button" class="key-btn" data-digit="3">3</button>
+              <button type="button" class="key-btn" data-digit="4">4</button>
+              <button type="button" class="key-btn" data-digit="5">5</button>
+              <button type="button" class="key-btn" data-digit="6">6</button>
+              <button type="button" class="key-btn" data-digit="7">7</button>
+              <button type="button" class="key-btn" data-digit="8">8</button>
+              <button type="button" class="key-btn" data-digit="9">9</button>
+              <button type="button" class="key-btn key-fn" id="backspaceBtn" aria-label="Slet ciffer">
+                ⌫
+              </button>
+              <button type="button" class="key-btn" data-digit="0">0</button>
+              <button type="button" class="key-btn key-ok" id="confirmBtn">OK</button>
+            </div>
+          </section>
+        </section>
+
+        <aside class="board-column" aria-label="Bankotavle 1 til 90">
+          <div class="board-panel">
+            <div class="board-header">
+              <div>
+                <h2>Bankotavle</h2>
+                <p id="boardStatusDesktop" class="board-sub">0 af 90 tal trukket</p>
+              </div>
+              <div class="board-header-actions">
+                <button
+                  id="editDesktopBtn"
+                  type="button"
+                  class="edit-btn"
+                  aria-pressed="false"
+                  title="Ret trukne tal manuelt uden at råbe op"
+                >
+                  ✎ Ret tal
+                </button>
+                <button id="resetDesktopBtn" type="button" class="reset-btn">Nyt spil</button>
+              </div>
+            </div>
+            <p id="editHintDesktop" class="edit-hint" hidden>
+              Manuel rettelse aktiv: Tryk på et tal for at sætte eller fjerne det uden at råbe op.
+            </p>
+            <div id="boardGridDesktop" class="board-grid"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <dialog id="boardDialog" class="board-dialog" aria-labelledby="dialogTitle">
+      <div class="dialog-inner">
+        <div class="board-header">
+          <div>
+            <h2 id="dialogTitle">Bankotavle (1–90)</h2>
+            <p id="boardStatusModal" class="board-sub">0 af 90 tal trukket</p>
+          </div>
+          <div class="dialog-header-actions">
+            <button
+              id="editModalBtn"
+              type="button"
+              class="edit-btn"
+              aria-pressed="false"
+              title="Ret trukne tal manuelt uden at råbe op"
+            >
+              ✎ Ret tal
+            </button>
+            <button id="resetModalBtn" type="button" class="reset-btn">Nyt spil</button>
+            <button id="closeBoardBtn" type="button" class="close-btn" aria-label="Luk tavle">✕</button>
+          </div>
+        </div>
+        <p id="editHintModal" class="edit-hint" hidden>
+          Manuel rettelse aktiv: Tryk på et tal for at sætte eller fjerne det uden at råbe op.
+        </p>
+        <div id="boardGridModal" class="board-grid"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

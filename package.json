@@ -1,0 +1,12 @@
+{
+  "name": "vk-julebanko",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Julet banko-opråber på ord fra BEK nr 114 (Visuel Kommunikation) — ren statisk ESM uden build-trin.",
+  "scripts": {
+    "build:model": "node scripts/build-model.mjs",
+    "test": "node scripts/test-engine.mjs",
+    "dev": "python3 -m http.server 8080"
+  }
+}
